@@ -1,0 +1,889 @@
+{
+  "formatVersion": 1,
+  "catalogVersion": "2026.10.1",
+  "reviewStatus": "draft: ranges compiled from the cited textbooks and papers; not yet reviewed by a chemist or for redistribution (D10)",
+  "sources": [
+    {
+      "id": "silverstein2014",
+      "citation": "Silverstein, R. M.; Webster, F. X.; Kiemle, D. J.; Bryce, D. L. Spectrometric Identification of Organic Compounds, 8th ed.; Wiley: Hoboken, NJ, 2014. Chapter 2, Infrared Spectrometry."
+    },
+    {
+      "id": "pavia2015",
+      "citation": "Pavia, D. L.; Lampman, G. M.; Kriz, G. S.; Vyvyan, J. R. Introduction to Spectroscopy, 5th ed.; Cengage Learning: Stamford, CT, 2015. Chapter 2, Infrared Spectroscopy."
+    },
+    {
+      "id": "socrates2001",
+      "citation": "Socrates, G. Infrared and Raman Characteristic Group Frequencies: Tables and Charts, 3rd ed.; Wiley: Chichester, 2001."
+    },
+    {
+      "id": "coates2000",
+      "citation": "Coates, J. Interpretation of Infrared Spectra, A Practical Approach. In Encyclopedia of Analytical Chemistry; Meyers, R. A., Ed.; Wiley: Chichester, 2000; pp 10815–10837.",
+      "doi": "10.1002/9780470027318.a5606"
+    },
+    {
+      "id": "barth2007",
+      "citation": "Barth, A. Infrared spectroscopy of proteins. Biochim. Biophys. Acta, Bioenerg. 2007, 1767 (9), 1073–1101.",
+      "doi": "10.1016/j.bbabio.2007.06.004"
+    },
+    {
+      "id": "deacon1980",
+      "citation": "Deacon, G. B.; Phillips, R. J. Relationships between the carbon-oxygen stretching frequencies of carboxylato complexes and the type of carboxylate coordination. Coord. Chem. Rev. 1980, 33 (3), 227–250.",
+      "doi": "10.1016/S0010-8545(00)80455-5"
+    }
+  ],
+  "rules": [
+    {
+      "id": "ester-carbonyl",
+      "group": "Ester C=O",
+      "category": "carbonyl",
+      "smarts": "[CX3](=O)[OX2][#6]",
+      "bands": [
+        {
+          "role": "primary",
+          "range": [1720, 1765],
+          "label": "C=O stretch",
+          "strength": "strong",
+          "width": "sharp"
+        },
+        {
+          "role": "supporting",
+          "range": [1150, 1300],
+          "label": "C–C(=O)–O stretch",
+          "strength": "strong",
+          "width": "any"
+        },
+        {
+          "role": "supporting",
+          "range": [1000, 1150],
+          "label": "O–C–C stretch",
+          "strength": "medium",
+          "width": "any"
+        }
+      ],
+      "conflicts": ["ketone-carbonyl", "aldehyde-carbonyl", "carboxylic-acid", "anhydride", "urethane", "ether", "phosphate"],
+      "references": [
+        {
+          "source": "silverstein2014",
+          "locator": "Ch. 2, esters"
+        },
+        {
+          "source": "coates2000",
+          "locator": "carbonyl compounds"
+        }
+      ],
+      "notes": "Saturated aliphatic esters (PLGA, PLA, PCL) sit at 1735–1750 cm⁻¹ and phenyl esters up to about 1765 cm⁻¹. The range starts at 1720 cm⁻¹ to take in crystalline PHB/PHBV (about 1720–1725 cm⁻¹) and esters conjugated with C=C or an aryl ring (about 1715–1730 cm⁻¹)."
+    },
+    {
+      "id": "ketone-carbonyl",
+      "group": "Ketone C=O",
+      "category": "carbonyl",
+      "smarts": "[#6][CX3](=O)[#6]",
+      "bands": [
+        {
+          "role": "primary",
+          "range": [1705, 1725],
+          "label": "C=O stretch",
+          "strength": "strong",
+          "width": "sharp"
+        },
+        {
+          "role": "supporting",
+          "range": [1100, 1300],
+          "label": "C–C(=O)–C stretch and bend",
+          "strength": "medium",
+          "width": "any"
+        }
+      ],
+      "conflicts": ["ester-carbonyl", "aldehyde-carbonyl", "carboxylic-acid", "urethane"],
+      "references": [
+        {
+          "source": "silverstein2014",
+          "locator": "Ch. 2, ketones"
+        },
+        {
+          "source": "pavia2015",
+          "locator": "Ch. 2, ketones"
+        }
+      ],
+      "notes": "Saturated acyclic ketones near 1715 cm⁻¹. Conjugation lowers C=O to 1666–1685 cm⁻¹; ring strain raises it."
+    },
+    {
+      "id": "aldehyde-carbonyl",
+      "group": "Aldehyde C=O",
+      "category": "carbonyl",
+      "smarts": "[CX3H1](=O)[#6]",
+      "bands": [
+        {
+          "role": "primary",
+          "range": [1720, 1740],
+          "label": "C=O stretch",
+          "strength": "strong",
+          "width": "sharp"
+        },
+        {
+          "role": "primary",
+          "range": [2695, 2775],
+          "label": "Aldehyde C–H stretch (Fermi doublet, lower band)",
+          "strength": "weak",
+          "width": "any"
+        },
+        {
+          "role": "supporting",
+          "range": [2800, 2860],
+          "label": "Aldehyde C–H stretch (Fermi doublet, upper band)",
+          "strength": "weak",
+          "width": "any"
+        }
+      ],
+      "conflicts": ["ester-carbonyl", "ketone-carbonyl", "carboxylic-acid"],
+      "references": [
+        {
+          "source": "silverstein2014",
+          "locator": "Ch. 2, aldehydes"
+        },
+        {
+          "source": "pavia2015",
+          "locator": "Ch. 2, aldehydes"
+        }
+      ],
+      "notes": "The band near 2720 cm⁻¹ is the useful one; the upper band overlaps alkyl C–H stretches."
+    },
+    {
+      "id": "carboxylic-acid",
+      "group": "Carboxylic acid",
+      "category": "carbonyl",
+      "smarts": "[CX3](=O)[OX2H1]",
+      "bands": [
+        {
+          "role": "primary",
+          "range": [1680, 1725],
+          "label": "C=O stretch (H-bonded dimer)",
+          "strength": "strong",
+          "width": "any"
+        },
+        {
+          "role": "supporting",
+          "range": [2500, 3300],
+          "label": "O–H stretch",
+          "strength": "medium",
+          "width": "broad",
+          "weight": 1.0
+        },
+        {
+          "role": "supporting",
+          "range": [1210, 1320],
+          "label": "C–O stretch",
+          "strength": "medium",
+          "width": "any"
+        },
+        {
+          "role": "supporting",
+          "range": [900, 960],
+          "label": "O–H out-of-plane bend",
+          "strength": "medium",
+          "width": "broad"
+        }
+      ],
+      "conflicts": ["ester-carbonyl", "ketone-carbonyl", "aldehyde-carbonyl", "urethane"],
+      "references": [
+        {
+          "source": "silverstein2014",
+          "locator": "Ch. 2, carboxylic acids"
+        },
+        {
+          "source": "coates2000",
+          "locator": "carbonyl compounds"
+        }
+      ],
+      "notes": "Aryl and conjugated acids (salicylic acid, aspirin, benzoic acid) sit at 1680–1700 cm⁻¹, saturated acid dimers at 1700–1725 cm⁻¹. Free (monomeric) acid C=O sits near 1760 cm⁻¹, only in dilute solution. The broad O–H often carries C–H peaks on top of it."
+    },
+    {
+      "id": "carboxylate",
+      "group": "Carboxylate COO⁻",
+      "category": "carbonyl",
+      "smarts": "[CX3](=O)[O-]",
+      "bands": [
+        {
+          "role": "primary",
+          "range": [1540, 1650],
+          "label": "COO⁻ asymmetric stretch",
+          "strength": "strong",
+          "width": "any"
+        },
+        {
+          "role": "supporting",
+          "range": [1300, 1420],
+          "label": "COO⁻ symmetric stretch",
+          "strength": "medium",
+          "width": "any",
+          "weight": 1.0
+        }
+      ],
+      "conflicts": ["secondary-amide", "aromatic-ring", "primary-amine"],
+      "references": [
+        {
+          "source": "silverstein2014",
+          "locator": "Ch. 2, carboxylate anion"
+        },
+        {
+          "source": "deacon1980"
+        }
+      ],
+      "notes": "Salts and drug–polymer ionic complexes. The asymmetric–symmetric gap depends on how the carboxylate is coordinated (Deacon and Phillips)."
+    },
+    {
+      "id": "anhydride",
+      "group": "Anhydride C=O",
+      "category": "carbonyl",
+      "smarts": "[CX3](=O)[OX2][CX3](=O)",
+      "prior": 0.03,
+      "bands": [
+        {
+          "role": "primary",
+          "range": [1800, 1830],
+          "label": "C=O asymmetric stretch",
+          "strength": "strong",
+          "width": "sharp"
+        },
+        {
+          "role": "primary",
+          "range": [1740, 1775],
+          "label": "C=O symmetric stretch",
+          "strength": "strong",
+          "width": "sharp"
+        },
+        {
+          "role": "supporting",
+          "range": [1000, 1300],
+          "label": "C–O–C stretch",
+          "strength": "strong",
+          "width": "any"
+        }
+      ],
+      "conflicts": ["ester-carbonyl"],
+      "references": [
+        {
+          "source": "silverstein2014",
+          "locator": "Ch. 2, carboxylic acid anhydrides"
+        },
+        {
+          "source": "coates2000",
+          "locator": "carbonyl compounds"
+        }
+      ],
+      "notes": "Polyanhydrides used for drug delivery. In acyclic anhydrides the higher band is the stronger; cyclic anhydrides reverse that."
+    },
+    {
+      "id": "secondary-amide",
+      "group": "Amide (peptide)",
+      "category": "nitrogen",
+      "smarts": "[CX3](=O)[NX3H1]",
+      "bands": [
+        {
+          "role": "primary",
+          "range": [1600, 1700],
+          "label": "Amide I (mainly C=O stretch)",
+          "strength": "strong",
+          "width": "any"
+        },
+        {
+          "role": "supporting",
+          "range": [1510, 1580],
+          "label": "Amide II (N–H bend, C–N stretch)",
+          "strength": "medium",
+          "width": "any",
+          "weight": 0.75
+        },
+        {
+          "role": "supporting",
+          "range": [3250, 3330],
+          "label": "Amide A (N–H stretch)",
+          "strength": "medium",
+          "width": "any"
+        }
+      ],
+      "conflicts": ["tertiary-amide", "urethane", "carboxylate", "alkene", "water", "aromatic-ring", "alcohol-oh", "primary-amine"],
+      "references": [
+        {
+          "source": "barth2007",
+          "locator": "Section 3, amide vibrations"
+        },
+        {
+          "source": "silverstein2014",
+          "locator": "Ch. 2, amides"
+        }
+      ],
+      "notes": "Peptides, proteins and polyamides. Amide I position depends on secondary structure; v1 does not estimate structure percentages (D12)."
+    },
+    {
+      "id": "tertiary-amide",
+      "group": "Tertiary amide C=O",
+      "category": "nitrogen",
+      "smarts": "[CX3](=O)[NX3H0]([#6])[#6]",
+      "bands": [
+        {
+          "role": "primary",
+          "range": [1630, 1680],
+          "label": "C=O stretch",
+          "strength": "strong",
+          "width": "any"
+        }
+      ],
+      "conflicts": ["secondary-amide", "alkene", "water"],
+      "references": [
+        {
+          "source": "silverstein2014",
+          "locator": "Ch. 2, amides"
+        }
+      ],
+      "notes": "No N–H bands, which separates it from secondary amides. Includes lactams such as PVP (povidone) near 1660 cm⁻¹."
+    },
+    {
+      "id": "urethane",
+      "group": "Urethane (carbamate)",
+      "category": "nitrogen",
+      "smarts": "[NX3][CX3](=O)[OX2][#6]",
+      "bands": [
+        {
+          "role": "primary",
+          "range": [1680, 1740],
+          "label": "C=O stretch",
+          "strength": "strong",
+          "width": "any"
+        },
+        {
+          "role": "supporting",
+          "range": [1510, 1545],
+          "label": "N–H bend and C–N stretch",
+          "strength": "medium",
+          "width": "any"
+        },
+        {
+          "role": "supporting",
+          "range": [3300, 3450],
+          "label": "N–H stretch",
+          "strength": "medium",
+          "width": "any"
+        }
+      ],
+      "conflicts": ["ester-carbonyl", "secondary-amide", "ketone-carbonyl", "carboxylic-acid"],
+      "references": [
+        {
+          "source": "socrates2001",
+          "locator": "carbamates (urethanes)"
+        },
+        {
+          "source": "coates2000",
+          "locator": "nitrogen compounds"
+        }
+      ],
+      "notes": "Polyurethanes and carbamate prodrugs. Hydrogen-bonded urethane C=O sits lower than free C=O."
+    },
+    {
+      "id": "primary-amine",
+      "group": "Primary amine NH₂",
+      "category": "nitrogen",
+      "smarts": "[NX3H2][#6]",
+      "bands": [
+        {
+          "role": "primary",
+          "range": [3330, 3500],
+          "label": "N–H asymmetric stretch",
+          "strength": "medium",
+          "width": "any"
+        },
+        {
+          "role": "supporting",
+          "range": [3250, 3400],
+          "label": "N–H symmetric stretch",
+          "strength": "medium",
+          "width": "any"
+        },
+        {
+          "role": "supporting",
+          "range": [1580, 1650],
+          "label": "N–H bend (scissoring)",
+          "strength": "medium",
+          "width": "any"
+        },
+        {
+          "role": "supporting",
+          "range": [1020, 1250],
+          "label": "C–N stretch",
+          "strength": "medium",
+          "width": "any"
+        }
+      ],
+      "conflicts": ["alcohol-oh", "water", "secondary-amide"],
+      "references": [
+        {
+          "source": "silverstein2014",
+          "locator": "Ch. 2, amines"
+        },
+        {
+          "source": "pavia2015",
+          "locator": "Ch. 2, amines"
+        }
+      ],
+      "notes": "Two N–H stretches separate primary from secondary amines. Protonated amines (NH₃⁺) give a broad band at 2800–3200 cm⁻¹ instead."
+    },
+    {
+      "id": "alcohol-oh",
+      "group": "Alcohol O–H",
+      "category": "oxygen",
+      "smarts": "[OX2H][CX4]",
+      "bands": [
+        {
+          "role": "primary",
+          "range": [3200, 3550],
+          "label": "O–H stretch (hydrogen-bonded)",
+          "strength": "strong",
+          "width": "broad"
+        },
+        {
+          "role": "supporting",
+          "range": [1000, 1260],
+          "label": "C–O stretch",
+          "strength": "strong",
+          "width": "any"
+        }
+      ],
+      "conflicts": ["primary-amine", "water", "secondary-amide", "ether", "phosphate"],
+      "references": [
+        {
+          "source": "silverstein2014",
+          "locator": "Ch. 2, alcohols and phenols"
+        },
+        {
+          "source": "coates2000",
+          "locator": "hydroxy compounds"
+        }
+      ],
+      "notes": "Polysaccharides, PVA, PEG end groups. Free (non-bonded) O–H gives a sharp band at 3584–3650 cm⁻¹."
+    },
+    {
+      "id": "water",
+      "group": "Water H–O–H",
+      "category": "oxygen",
+      "smarts": "[OH2]",
+      "bands": [
+        {
+          "role": "primary",
+          "range": [3000, 3600],
+          "label": "O–H stretch",
+          "strength": "strong",
+          "width": "broad"
+        },
+        {
+          "role": "primary",
+          "range": [1620, 1660],
+          "label": "H–O–H bend",
+          "strength": "medium",
+          "width": "any"
+        }
+      ],
+      "conflicts": ["alcohol-oh", "primary-amine", "secondary-amide", "tertiary-amide"],
+      "references": [
+        {
+          "source": "socrates2001",
+          "locator": "water"
+        },
+        {
+          "source": "coates2000",
+          "locator": "hydroxy compounds"
+        }
+      ],
+      "notes": "Adsorbed or bound water in hydrogels, lyophilized particles and KBr pellets. The bend overlaps amide I."
+    },
+    {
+      "id": "alkyl-ch",
+      "group": "Alkyl C–H",
+      "category": "hydrocarbon",
+      "smarts": "[CX4;!H0]",
+      "bands": [
+        {
+          "role": "primary",
+          "range": [2840, 2975],
+          "label": "C–H stretch",
+          "strength": "medium",
+          "width": "any"
+        },
+        {
+          "role": "supporting",
+          "range": [1440, 1470],
+          "label": "CH₂ scissoring, CH₃ asymmetric bend",
+          "strength": "medium",
+          "width": "any"
+        },
+        {
+          "role": "supporting",
+          "range": [1365, 1385],
+          "label": "CH₃ symmetric bend",
+          "strength": "weak",
+          "width": "any",
+          "weight": 0.25
+        }
+      ],
+      "conflicts": [],
+      "references": [
+        {
+          "source": "silverstein2014",
+          "locator": "Ch. 2, alkanes"
+        },
+        {
+          "source": "pavia2015",
+          "locator": "Ch. 2, alkanes"
+        }
+      ],
+      "notes": "Present in almost every organic sample, so it says little on its own."
+    },
+    {
+      "id": "aromatic-ring",
+      "group": "Aromatic ring",
+      "category": "hydrocarbon",
+      "smarts": "c1ccccc1",
+      "bands": [
+        {
+          "role": "primary",
+          "range": [1580, 1615],
+          "label": "Ring C=C stretch",
+          "strength": "variable",
+          "width": "any"
+        },
+        {
+          "role": "supporting",
+          "range": [1450, 1510],
+          "label": "Ring C=C stretch",
+          "strength": "variable",
+          "width": "any",
+          "weight": 0.75
+        },
+        {
+          "role": "supporting",
+          "range": [3000, 3100],
+          "label": "Aromatic C–H stretch",
+          "strength": "weak",
+          "width": "any"
+        },
+        {
+          "role": "supporting",
+          "range": [675, 900],
+          "label": "C–H out-of-plane bend",
+          "strength": "strong",
+          "width": "any"
+        }
+      ],
+      "conflicts": ["carboxylate", "alkene", "secondary-amide"],
+      "references": [
+        {
+          "source": "silverstein2014",
+          "locator": "Ch. 2, aromatic hydrocarbons"
+        },
+        {
+          "source": "coates2000",
+          "locator": "aromatic compounds"
+        }
+      ],
+      "notes": "Many small-molecule drugs, doxorubicin and polystyrene. The out-of-plane bend pattern reflects ring substitution."
+    },
+    {
+      "id": "alkene",
+      "group": "Alkene C=C",
+      "category": "hydrocarbon",
+      "smarts": "[CX3]=[CX3]",
+      "bands": [
+        {
+          "role": "primary",
+          "range": [1620, 1680],
+          "label": "C=C stretch",
+          "strength": "variable",
+          "width": "any"
+        },
+        {
+          "role": "supporting",
+          "range": [3010, 3100],
+          "label": "=C–H stretch",
+          "strength": "medium",
+          "width": "any"
+        },
+        {
+          "role": "supporting",
+          "range": [880, 995],
+          "label": "=C–H out-of-plane bend",
+          "strength": "strong",
+          "width": "any"
+        }
+      ],
+      "conflicts": ["aromatic-ring", "secondary-amide", "tertiary-amide", "water"],
+      "references": [
+        {
+          "source": "silverstein2014",
+          "locator": "Ch. 2, alkenes"
+        },
+        {
+          "source": "pavia2015",
+          "locator": "Ch. 2, alkenes"
+        }
+      ],
+      "notes": "Acrylates and methacrylates before polymerization. The C=C stretch is weak or absent when the bond is symmetrically substituted."
+    },
+    {
+      "id": "ether",
+      "group": "Aliphatic ether C–O–C",
+      "category": "oxygen",
+      "smarts": "[CX4][OX2][CX4]",
+      "bands": [
+        {
+          "role": "primary",
+          "range": [1070, 1150],
+          "label": "C–O–C asymmetric stretch",
+          "strength": "strong",
+          "width": "any"
+        }
+      ],
+      "conflicts": ["ester-carbonyl", "alcohol-oh", "phosphate"],
+      "references": [
+        {
+          "source": "silverstein2014",
+          "locator": "Ch. 2, ethers"
+        },
+        {
+          "source": "coates2000",
+          "locator": "ethers"
+        }
+      ],
+      "notes": "PEG and poloxamers (strong band near 1100 cm⁻¹). Esters and alcohols also absorb here, so one band alone is weak evidence."
+    },
+    {
+      "id": "nitrile",
+      "group": "Nitrile C≡N",
+      "category": "nitrogen",
+      "smarts": "[NX1]#[CX2]",
+      "prior": 0.03,
+      "bands": [
+        {
+          "role": "primary",
+          "range": [2210, 2260],
+          "label": "C≡N stretch",
+          "strength": "medium",
+          "width": "sharp"
+        }
+      ],
+      "conflicts": [],
+      "references": [
+        {
+          "source": "silverstein2014",
+          "locator": "Ch. 2, nitriles"
+        },
+        {
+          "source": "pavia2015",
+          "locator": "Ch. 2, nitriles"
+        }
+      ],
+      "notes": "Aliphatic nitriles 2240–2260 cm⁻¹; conjugation lowers to 2220–2240 cm⁻¹."
+    },
+    {
+      "id": "azide",
+      "group": "Azide N₃",
+      "category": "nitrogen",
+      "smarts": "[NX2]=[NX2+]=[NX1-]",
+      "prior": 0.03,
+      "bands": [
+        {
+          "role": "primary",
+          "range": [2080, 2160],
+          "label": "N=N=N asymmetric stretch",
+          "strength": "strong",
+          "width": "sharp"
+        }
+      ],
+      "conflicts": ["terminal-alkyne"],
+      "references": [
+        {
+          "source": "silverstein2014",
+          "locator": "Ch. 2, cumulated double bonds"
+        },
+        {
+          "source": "socrates2001",
+          "locator": "azides"
+        }
+      ],
+      "notes": "Click-chemistry handles; the band disappears after the azide–alkyne reaction."
+    },
+    {
+      "id": "terminal-alkyne",
+      "group": "Terminal alkyne",
+      "category": "hydrocarbon",
+      "smarts": "[CX2]#[CX2H1]",
+      "prior": 0.03,
+      "bands": [
+        {
+          "role": "primary",
+          "range": [3260, 3330],
+          "label": "≡C–H stretch",
+          "strength": "strong",
+          "width": "sharp"
+        },
+        {
+          "role": "primary",
+          "range": [2100, 2140],
+          "label": "C≡C stretch",
+          "strength": "weak",
+          "width": "any"
+        }
+      ],
+      "conflicts": ["azide"],
+      "references": [
+        {
+          "source": "silverstein2014",
+          "locator": "Ch. 2, alkynes"
+        },
+        {
+          "source": "pavia2015",
+          "locator": "Ch. 2, alkynes"
+        }
+      ],
+      "notes": "Click-chemistry handles. The ≡C–H stretch is narrower than O–H or N–H bands in the same region."
+    },
+    {
+      "id": "nitro",
+      "group": "Nitro NO₂",
+      "category": "nitrogen",
+      "smarts": "[N+](=O)[O-]",
+      "prior": 0.03,
+      "bands": [
+        {
+          "role": "primary",
+          "range": [1490, 1570],
+          "label": "NO₂ asymmetric stretch",
+          "strength": "strong",
+          "width": "any"
+        },
+        {
+          "role": "primary",
+          "range": [1315, 1375],
+          "label": "NO₂ symmetric stretch",
+          "strength": "strong",
+          "width": "any"
+        }
+      ],
+      "conflicts": [],
+      "references": [
+        {
+          "source": "silverstein2014",
+          "locator": "Ch. 2, nitro compounds"
+        },
+        {
+          "source": "pavia2015",
+          "locator": "Ch. 2, nitro compounds"
+        }
+      ],
+      "notes": "Aromatic nitro groups sit at the low end of both ranges."
+    },
+    {
+      "id": "sulfonamide",
+      "group": "Sulfonamide SO₂N",
+      "category": "sulfur",
+      "smarts": "[SX4](=O)(=O)[NX3]",
+      "prior": 0.03,
+      "bands": [
+        {
+          "role": "primary",
+          "range": [1310, 1370],
+          "label": "S=O asymmetric stretch",
+          "strength": "strong",
+          "width": "any"
+        },
+        {
+          "role": "primary",
+          "range": [1140, 1180],
+          "label": "S=O symmetric stretch",
+          "strength": "strong",
+          "width": "any"
+        },
+        {
+          "role": "supporting",
+          "range": [3230, 3390],
+          "label": "N–H stretch",
+          "strength": "medium",
+          "width": "any"
+        }
+      ],
+      "conflicts": [],
+      "references": [
+        {
+          "source": "silverstein2014",
+          "locator": "Ch. 2, sulfonamides"
+        },
+        {
+          "source": "coates2000",
+          "locator": "sulfur compounds"
+        }
+      ],
+      "notes": "Sulfa drugs and celecoxib-like structures. Sulfones show the same S=O pair without N–H."
+    },
+    {
+      "id": "thiol",
+      "group": "Thiol S–H",
+      "category": "sulfur",
+      "smarts": "[SX2H]",
+      "prior": 0.03,
+      "bands": [
+        {
+          "role": "primary",
+          "range": [2550, 2600],
+          "label": "S–H stretch",
+          "strength": "weak",
+          "width": "sharp"
+        }
+      ],
+      "conflicts": [],
+      "references": [
+        {
+          "source": "silverstein2014",
+          "locator": "Ch. 2, mercaptans"
+        },
+        {
+          "source": "pavia2015",
+          "locator": "Ch. 2, thiols"
+        }
+      ],
+      "notes": "Thiolated polymers (thiomers) and cysteine. The band is weak, so pick peaks with a low prominence to see it."
+    },
+    {
+      "id": "phosphate",
+      "group": "Phosphate P=O / PO₂⁻",
+      "category": "phosphorus",
+      "smarts": "[PX4](=O)([OX2])[OX2,OX1-]",
+      "prior": 0.03,
+      "bands": [
+        {
+          "role": "primary",
+          "range": [1210, 1280],
+          "label": "P=O / PO₂⁻ asymmetric stretch",
+          "strength": "strong",
+          "width": "any"
+        },
+        {
+          "role": "primary",
+          "range": [950, 1100],
+          "label": "P–O–C stretch, PO₂⁻ symmetric stretch",
+          "strength": "strong",
+          "width": "any"
+        }
+      ],
+      "conflicts": ["ester-carbonyl", "ether", "alcohol-oh"],
+      "references": [
+        {
+          "source": "socrates2001",
+          "locator": "organic phosphorus compounds"
+        },
+        {
+          "source": "coates2000",
+          "locator": "phosphorus compounds"
+        }
+      ],
+      "notes": "Phospholipids in liposomes and lipid nanoparticles, nucleic acids. Both bands sit in the C–O region, so esters, ethers and sugars can mimic them; the rule needs both and loses conflicts to rules that explain more bands."
+    }
+  ]
+}

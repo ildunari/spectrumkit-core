@@ -1,0 +1,41 @@
+Bundled reference spectra
+
+SpectrumKit's reference library ships with 22 infrared spectra from openly
+licensed published datasets. The values are stored unchanged from the source
+files. Each reference in the library also shows its own source, license and
+credit.
+
+Herrera E.Z., Mello Román J.C. (2026). Fourier Transform Infrared Spectroscopy
+Dataset of Commercial Pharmaceutical Samples Containing Aspirin, Ibuprofen, and
+Paracetamol in Paraguay. Zenodo. https://doi.org/10.5281/zenodo.20517832
+License: CC BY 4.0. Used: the first aspirin, ibuprofen and paracetamol spectrum.
+
+Parkar R., Jain A., Prendergast-Miller M., Stanton T., Sheridan K., Gallidabino M.
+(2026). FasTEX: ATR-FTIR spectra of natural and man-made textile fibres. Mendeley
+Data, v3. https://doi.org/10.17632/rx3fjgz96x.3
+License: CC BY 4.0. Used: 14 original .sp files (PET, nylon 6, nylon 6,6,
+polypropylene, polyethylene, acrylic, modacrylic, cellulose diacetate, cellulose
+triacetate, cotton, lyocell, silk, wool and para-aramid fibres).
+
+Piotrowska U., Orzechowska K. FT-IR Spectroscopy Data for the Project
+"Preparation of New Hydrogel Nanosystems for Targeted Therapy of Colorectal
+Cancer" (NCN grant 2022/47/D/NZ7/01403). Zenodo.
+https://doi.org/10.5281/zenodo.18009054
+License: CC BY 4.0. Used: irinotecan (CPT-11) and chitosan.
+
+Rebocho A.T., Torres C.A.V., Koninckx H., Stragier L., Attallah O.A., Mojicevic M.,
+Erdinc Tas C., Brennan Fournet M., Reis M.A., Freitas F. FT-IR spectra. Zenodo.
+https://doi.org/10.5281/zenodo.17195859
+License: CC BY 4.0. Used: PHBV.
+
+Fischer M., Seib F.P. Purification of silk nanoparticles: impact of
+centrifugation and tangential flow filtration (data). Zenodo.
+https://doi.org/10.5281/zenodo.17806064
+License: CC BY 4.0. Used: air-dried silk fibroin film.
+
+Alberts E., Fernando P., Thornell T., George H., Koval A.M., Shukla M.K. Dryad.
+https://doi.org/10.5061/dryad.3bk3j9kmn
+License: CC0 1.0 (public domain dedication). Used: poly(acrylic acid).
+
+CC BY 4.0: https://creativecommons.org/licenses/by/4.0/
+CC0 1.0: https://creativecommons.org/publicdomain/zero/1.0/

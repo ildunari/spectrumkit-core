@@ -1,0 +1,168 @@
+SpectrumKit includes third-party code and data under the notices below.
+
+The code that ships in the app (RDKit, RingDecomposerLib, Boost, SwiftCSV, Sparkle,
+NumericSwift and the specio, brukeropus and SpectroChemPy ports) is listed, with
+each license text, in SpectrumKit/Resources/Acknowledgements/acknowledgements.json.
+The app shows that list under Help > Acknowledgements; add new dependencies and
+ports there (AcknowledgementsTests fails when a "Ported in part from" header
+names a project the list lacks).
+
+------------------------------------------------------------------------------
+specio
+https://github.com/paris-saclay-cds/specio
+
+Used for: the PerkinElmer .sp decoder in
+Packages/SpectrumCore/Sources/SpectrumCore/IO/PerkinElmer/ (a Swift port of
+specio/plugins/sp.py at commit 6a440c81da851f446bc619f8744e6d7dc9d9fb6c) and the
+test fixture Packages/SpectrumCore/Tests/SpectrumCoreTests/Fixtures/PerkinElmer/specio-spectra.sp
+(specio/datasets/data/spectra.sp at the same commit).
+
+BSD 3-Clause License
+
+Copyright (c) 2017, Guillaume Lemaitre
+All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are met:
+
+* Redistributions of source code must retain the above copyright notice, this
+  list of conditions and the following disclaimer.
+
+* Redistributions in binary form must reproduce the above copyright notice,
+  this list of conditions and the following disclaimer in the documentation
+  and/or other materials provided with the distribution.
+
+* Neither the name of the copyright holder nor the names of its
+  contributors may be used to endorse or promote products derived from
+  this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE
+FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR
+SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
+CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+------------------------------------------------------------------------------
+brukeropus
+https://github.com/joshduran/brukeropus
+
+Used for: the Bruker OPUS decoder in
+Packages/SpectrumCore/Sources/SpectrumCore/IO/OPUS/ (block layout, parameter
+parsing and data/status pairing ported in part from brukeropus 1.4.3).
+
+MIT License
+
+Copyright (c) 2024 joshduran
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+------------------------------------------------------------------------------
+SpectroChemPy
+https://github.com/spectrochempy/spectrochempy
+
+Used for: the Thermo OMNIC .spa/.spg decoder in
+Packages/SpectrumCore/Sources/SpectrumCore/IO/OMNIC/ (file layout ported in part
+from spectrochempy/core/readers/read_omnic.py, version 1.1.2).
+
+Copyright (©) 2014-2026 Laboratoire Catalyse et Spectrochimie (LCS), Caen, France.
+Distributed under the CeCILL-B license; the full text is in
+TestData/spectra/licenses/CeCILL-B.txt.
+
+------------------------------------------------------------------------------
+renishawWiRE (py-wdf-reader)
+https://github.com/alchem0x2A/py-wdf-reader
+
+Used for: the block layout of the Renishaw WiRE .wdf reader in
+Packages/SpectrumCore/Sources/SpectrumCore/IO/Renishaw/ (read from renishawWiRE
+0.1.16; the Swift was written from that layout, no code was copied).
+
+MIT License
+
+Copyright (c) 2022 T.Tian
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+------------------------------------------------------------------------------
+sif_parser
+https://github.com/fujiisoup/sif_parser
+
+Used for: the header layout of the Andor Solis .sif reader in
+Packages/SpectrumCore/Sources/SpectrumCore/IO/Andor/ (read from sif_parser
+0.3.6, itself based on Marcel Leutenegger's MATLAB sifread; the Swift was written
+from that layout, no code was copied). sif_parser is distributed under the
+BSD 3-Clause License (the specio notice above has the same terms), and sifread
+under a BSD license, Copyright (c) 2006, Marcel Leutenegger.
+
+The Princeton Instruments .spe reader in IO/Princeton/ follows Princeton
+Instruments' published SPE specifications and was checked against imageio
+(BSD-2-Clause) and spe2py (MIT); no code was taken from either.
+
+------------------------------------------------------------------------------
+Sample spectra in TestData/spectra/
+
+Data files collected for import testing. Each file's source, license and
+required attribution are listed in TestData/spectra/manifest.json and
+TestData/spectra/README.md. In summary:
+
+- Zenodo/Dryad/Mendeley Data research data under CC0-1.0, CC-BY-4.0 or
+  CC-BY-SA-4.0; credit the authors named in manifest.json. Two raw .sp files
+  from Zenodo 8161216 (Slater et al., CC-BY-4.0) are also copied into
+  Packages/SpectrumCore/Tests/SpectrumCoreTests/Fixtures/Validation/, and the
+  FasTEX subset (Parkar et al., Mendeley Data rx3fjgz96x, CC-BY-4.0) is a
+  row subset of the published matrices.
+- specio sample files (BSD-3-Clause, notice above).
+- brukeropus example file (MIT, Copyright (c) 2024 joshduran) and opusreader2
+  example files (MIT, Copyright (c) 2025 opusreader2 authors); texts in
+  TestData/spectra/licenses/.
+- SpectroChemPy test file wodger.spg (CeCILL-B); text in
+  TestData/spectra/licenses/CeCILL-B.txt.
+
+------------------------------------------------------------------------------
+Bundled reference spectra
+
+Packages/SpectrumCore/Sources/SpectrumCore/Library/ReferenceSeed/ holds 22
+spectra from published datasets under CC BY 4.0 (Herrera & Mello Román, Zenodo
+20517832; Parkar et al., FasTEX, doi:10.17632/rx3fjgz96x.3; Piotrowska &
+Orzechowska, Zenodo 18009054; Rebocho et al., Zenodo 17195859; Fischer & Seib,
+Zenodo 17806064) and CC0 1.0 (Alberts et al., doi:10.5061/dryad.3bk3j9kmn). The
+held-out test spectra in Packages/SpectrumCore/Tests/SpectrumCoreTests/Fixtures/
+ReferenceLibrary/ are subsets of the first two datasets. Full credits:
+SpectrumKit/Resources/Acknowledgements/NOTICE-ReferenceSpectra.txt and the
+ReferenceSeed README.

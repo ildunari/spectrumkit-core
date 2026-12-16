@@ -1,0 +1,22 @@
+{
+  "originHash" : "56937a8f52774426be94603cd66ed1a09f23f3841596dd5693ee1b2e3d4e0c70",
+  "pins" : [
+    {
+      "identity" : "numericswift",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/ChrisGVE/NumericSwift.git",
+      "state" : {
+        "revision" : "57c8005fc31dabec8fec37c3b6e637d14fb4e63d"
+      }
+    },
+    {
+      "identity" : "swiftcsv",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/swiftcsv/SwiftCSV.git",
+      "state" : {
+        "revision" : "324d583f2e6eb587c62bcd8574693d5c4f9b6eff"
+      }
+    }
+  ],
+  "version" : 3
+}

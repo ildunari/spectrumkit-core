@@ -1,0 +1,30 @@
+{
+  "originHash" : "43fa7b2966064495207a003dc6e4fd28f64773326b6ce2a03234f1ad58eaf7f2",
+  "pins" : [
+    {
+      "identity" : "numericswift",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/ChrisGVE/NumericSwift.git",
+      "state" : {
+        "revision" : "57c8005fc31dabec8fec37c3b6e637d14fb4e63d"
+      }
+    },
+    {
+      "identity" : "swift-argument-parser",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/apple/swift-argument-parser.git",
+      "state" : {
+        "revision" : "626b5b7b2f45e1b0b1c6f4a309296d1d21d7311b"
+      }
+    },
+    {
+      "identity" : "swiftcsv",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/swiftcsv/SwiftCSV.git",
+      "state" : {
+        "revision" : "324d583f2e6eb587c62bcd8574693d5c4f9b6eff"
+      }
+    }
+  ],
+  "version" : 3
+}

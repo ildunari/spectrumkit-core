@@ -1,0 +1,8 @@
+SpectroChemPy
+https://github.com/spectrochempy/spectrochempy
+
+The Thermo OMNIC .spa/.spg reader's file layout is ported in part from
+spectrochempy/core/readers/read_omnic.py, version 1.1.2.
+
+Copyright (©) 2014-2026 Laboratoire Catalyse et Spectrochimie (LCS), Caen, France.
+Distributed under the CeCILL-B license; the full text follows.

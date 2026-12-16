@@ -1,0 +1,3 @@
+import SpectrumCLIKit
+
+SpectrumKitCommand.main()
